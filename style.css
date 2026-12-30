@@ -1,0 +1,64 @@
+/* Colours: change them here and the whole app follows */
+:root {
+  --pistachio: #B7CE9B; --pink: #F2AFC5; --lavender: #B9A4E5;
+  --plum: #49364F; --cream: #FFF5E9;
+  --text: var(--plum);
+  --page: linear-gradient(160deg, #dbe8cb, var(--cream) 40%, #f8d3df 70%, #d8ccf2);
+  --card: rgba(255,245,233,.7);
+}
+:root.dark {
+  --text: var(--cream);
+  --page: linear-gradient(160deg, #35422f, #49364F 45%, #352a52);
+  --card: rgba(255,245,233,.12);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; color: var(--text);
+  background: var(--page) fixed;
+  font: 1.05rem/1.5 Nunito, sans-serif; text-align: center;
+}
+main { max-width: 480px; margin: auto; padding: calc(24px + env(safe-area-inset-top)) 20px 120px; }
+h1 { font: 400 2.3rem/1.5 Pacifico, cursive; margin: 0; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+
+.card {
+  background: var(--card); border-radius: 24px; padding: 20px; margin: 18px 0;
+  border: 1px solid rgba(255,255,255,.5); box-shadow: 0 10px 30px rgba(73,54,79,.18);
+}
+
+/* Dinur: drawn with CSS, so no picture file is needed */
+#dinur {
+  position: relative; width: 200px; height: 190px; margin: 36px auto 10px; display: block;
+  border: 0; border-radius: 50% 50% 46% 46%;
+  background: radial-gradient(circle at 32% 25%, #fff, var(--lavender) 45%, #9a82d1);
+  box-shadow: 0 22px 35px rgba(73,54,79,.3);
+}
+#dinur span { position: absolute; display: block; }
+.ear { width: 58px; height: 68px; top: -22px; border-radius: 50%; background: var(--pink); z-index: -1; }
+.ear.left { left: 14px; transform: rotate(-25deg); }
+.ear.right { right: 14px; transform: rotate(25deg); }
+.face { inset: 0; }
+.eye { width: 20px; height: 26px; top: 72px; border-radius: 50%; background: var(--plum); box-shadow: inset 5px 6px 0 -1px #fff; }
+.eye.left { left: 55px; }
+.eye.right { right: 55px; }
+.mouth { width: 34px; height: 18px; left: 83px; top: 112px; border-bottom: 4px solid var(--plum); border-radius: 0 0 50% 50%; }
+#dinur.happy { animation: hop .5s; }
+@keyframes hop { 50% { transform: translateY(-18px) scale(1.04); } }
+@media (prefers-reduced-motion: reduce) { #dinur.happy { animation: none; } }
+
+label { display: block; font-weight: 700; }
+.row { display: flex; justify-content: space-between; align-items: center; }
+#dark { width: 26px; height: 26px; accent-color: var(--lavender); }
+#name { width: 100%; margin: 12px 0; padding: 12px; border-radius: 14px; border: 2px solid var(--lavender); background: transparent; }
+.main-button { border: 0; border-radius: 99px; padding: 12px 28px; color: #49364F; background: linear-gradient(#f9cfdc, var(--pink)); font-weight: 700; }
+
+nav {
+  position: fixed; bottom: 0; left: 0; right: 0; display: flex; gap: 8px; justify-content: center;
+  padding: 12px 12px calc(12px + env(safe-area-inset-bottom));
+  background: var(--card); backdrop-filter: blur(14px);
+}
+nav button { border: 0; border-radius: 99px; padding: 10px 28px; background: transparent; font-weight: 700; }
+nav button.active { background: var(--pistachio); color: #49364F; }
+[hidden] { display: none !important; }

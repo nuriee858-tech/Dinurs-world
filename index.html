@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Dinur's World</title>
+  <meta name="theme-color" content="#B9A4E5">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="icon" href="icon-192.png">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <!-- HOME ROOM -->
+    <section id="home">
+      <h1 id="greeting">Hello</h1>
+      <p id="subline"></p>
+      <button id="dinur" aria-label="Say hi to Dinur">
+        <span class="ear left"></span><span class="ear right"></span>
+        <span class="face">
+          <span class="eye left"></span><span class="eye right"></span>
+          <span class="mouth"></span>
+        </span>
+      </button>
+      <p id="bubble" class="card" aria-live="polite">Tap me, I have something to say.</p>
+    </section>
+
+    <!-- SETTINGS ROOM -->
+    <section id="settings" hidden>
+      <h1>Settings</h1>
+      <div class="card">
+        <label for="name">What should Dinur call you?</label>
+        <input id="name" maxlength="30" placeholder="Your name">
+        <button id="save" class="main-button">Save name</button>
+        <p id="saved" aria-live="polite"></p>
+      </div>
+      <div class="card">
+        <label class="row">Dark mode <input type="checkbox" id="dark"></label>
+      </div>
+    </section>
+  </main>
+
+  <nav>
+    <button data-room="home" class="active">Home</button>
+    <button data-room="settings">Settings</button>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>
