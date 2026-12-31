@@ -17,14 +17,26 @@
     <section id="home">
       <h1 id="greeting">Hello</h1>
       <p id="subline"></p>
-      <button id="dinur" aria-label="Say hi to Dinur">
-        <span class="ear left"></span><span class="ear right"></span>
-        <span class="face">
-          <span class="eye left"></span><span class="eye right"></span>
-          <span class="mouth"></span>
-        </span>
-      </button>
+      <button id="dinur" aria-label="Say hi to Dinur"><img src="dinur.png" alt="Dinur"></button>
       <p id="bubble" class="card" aria-live="polite">Tap me, I have something to say.</p>
+    </section>
+
+    <!-- DIARY ROOM -->
+    <section id="diary" hidden>
+      <h1>My Diary</h1>
+      <div class="card">
+        <label for="mood">How do you feel?</label>
+        <select id="mood">
+          <option>Happy</option><option>Calm</option><option>Excited</option>
+          <option>Tired</option><option>Sad</option><option>Angry</option>
+        </select>
+        <textarea id="text" rows="5" placeholder="Write here"></textarea>
+        <label for="photo">Add a picture (optional)</label>
+        <input type="file" id="photo" accept="image/*">
+        <button id="add" class="main-button">Save entry</button>
+        <p id="status" aria-live="polite"></p>
+      </div>
+      <div id="entries"></div>
     </section>
 
     <!-- SETTINGS ROOM -->
@@ -44,9 +56,11 @@
 
   <nav>
     <button data-room="home" class="active">Home</button>
+    <button data-room="diary">Diary</button>
     <button data-room="settings">Settings</button>
   </nav>
 
   <script src="app.js"></script>
+  <script src="diary.js"></script>
 </body>
 </html>
