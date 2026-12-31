@@ -1,0 +1,6 @@
+.ludo { padding-left: 8px; padding-right: 8px; }
+.says { display: flex; align-items: center; gap: 10px; text-align: left; }
+.says img { width: 56px; height: 90px; object-fit: contain; }
+#ludoboard { width: 100%; border-radius: 16px; touch-action: manipulation; }
+#dice { min-width: 150px; }
+#dice:disabled { opacity: .5; }
