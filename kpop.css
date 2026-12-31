@@ -1,0 +1,18 @@
+/* The whole screen turns cherry and black inside the K-pop room */
+:root body.kpop { --text: #fff0f2; --page: radial-gradient(circle at 50% 0, #7a0a22, #2a040c 45%, #070203); --card: rgba(20,3,7,.75); }
+body.kpop .card { border-color: #8e1230; box-shadow: 0 10px 30px rgba(180,10,45,.3); }
+body.kpop nav button.active { background: #9b0f2e; color: #fff; }
+body.kpop h1 { color: #ff4d6d; text-shadow: 0 0 18px #b00028; }
+.jennie { background: linear-gradient(160deg, #5c0618, #12020a) !important; }
+.jennie h2 { font: 400 1.9rem Pacifico, cursive; margin: 0 0 10px; }
+.jennie ul { text-align: left; padding-left: 20px; }
+#jphoto { width: 100%; border-radius: 18px; border: 3px solid #b01236; margin-bottom: 10px; }
+.kbutton { display: inline-block; margin: 8px 0; padding: 10px 20px; border: 0; border-radius: 99px; background: linear-gradient(#c01840, #7d0922); color: #fff; font-weight: 700; cursor: pointer; }
+#search, #newname { width: 100%; padding: 12px; border-radius: 14px; border: 2px solid #8e1230; background: transparent; }
+.artist { display: flex; justify-content: space-between; align-items: center; gap: 10px; text-align: left; padding: 10px 0; border-bottom: 1px solid #4a0a18; }
+.artist button { border: 1px solid #c01840; border-radius: 99px; background: transparent; padding: 4px 14px; }
+.artist button.on { background: #c01840; color: #fff; }
+nav { gap: 2px !important; }
+nav button { padding: 10px 16px !important; font-size: .95rem; }
+/* Fix: Starry night name is readable now */
+#papers button[data-key="night"] { color: #243b73 !important; }
