@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="play.css">
   <link rel="stylesheet" href="ludo.css">
   <link rel="stylesheet" href="hub.css">
+  <link rel="stylesheet" href="cook.css">
   <link rel="stylesheet" href="kpop.css">
   <link rel="stylesheet" href="extra.css">
 </head>
@@ -125,6 +126,14 @@
     <section id="play" hidden>
       <h1>Play Zone</h1>
       <a class="main-button roblox" href="https://www.roblox.com/home" target="_blank" rel="noopener">Open Roblox</a>
+      <div class="card" id="cook">
+        <h2>Dinur's Kitchen</h2>
+        <div id="menu" class="choices"></div>
+        <div id="dish"></div>
+        <p id="chef" aria-live="polite"></p>
+        <div id="shelf" class="choices"></div>
+        <button id="stir" class="main-button" hidden>Cook</button>
+      </div>
       <div class="card ludo">
         <h2>Ludo with Dinur</h2>
         <div class="says"><img id="ludoface" alt="Dinur"><p id="ludotalk" aria-live="polite">Let's play! You are pink, I am lavender.</p></div>
@@ -188,6 +197,7 @@
   <script src="diary.js"></script>
   <script src="play.js"></script>
   <script src="ludo.js"></script>
+  <script src="cook.js"></script>
   <script src="hub.js"></script>
   <script src="kpop.js"></script>
   <script src="extra.js"></script>

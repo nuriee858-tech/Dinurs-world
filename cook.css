@@ -1,0 +1,7 @@
+.tiles { grid-template-columns: 1fr 1fr !important; }
+.choices { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.choices button { border: 2px solid var(--pink); border-radius: 99px; background: transparent; padding: 8px 14px; font-weight: 700; }
+.choices button.on { background: var(--pink); color: #49364F; }
+#dish svg { width: 80%; max-width: 260px; }
+#dish.busy svg { animation: shake .3s infinite; }
+@keyframes shake { 50% { transform: rotate(4deg); } }
