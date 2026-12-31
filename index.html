@@ -144,9 +144,9 @@
       <div class="card">
         <h2>Photo Booth</h2>
         <label for="layout">Layout</label>
-        <select id="layout"><option value="classic">Classic (4 photos)</option><option value="red">Red scrapbook (3 photos)</option><option value="ocean">Blue ocean (3 photos)</option></select>
+        <select id="layout"><option value="classic">Classic white (4)</option><option value="noir">Classic black (4)</option><option value="red">Red scrapbook (3)</option><option value="ocean">Blue ocean (3)</option><option value="coquette">Coquette bows (3)</option><option value="lavender">Lavender hearts (3)</option><option value="pista">Pistachio flowers (3)</option><option value="night">Starry night (3)</option><option value="film">Film reel (4)</option><option value="grid">2 x 2 grid (4)</option><option value="polaroid">Single polaroid (1)</option><option value="cherry">Cherry grid (4)</option></select>
         <label for="filter">Filter</label>
-        <select id="filter"><option value="none">Original</option><option value="bw">Black and white</option><option value="vintage">Vintage</option><option value="pink">Soft pink</option><option value="cherry">Cherry red</option><option value="blue">Blue dream</option></select>
+        <select id="filter"><option value="none">Original</option><option value="bw">Black and white</option><option value="noir">Noir</option><option value="vintage">Vintage</option><option value="film">Old film grain</option><option value="digicam">2000s digicam</option><option value="glow">Soft glow</option><option value="faded">Faded</option><option value="warm">Golden hour</option><option value="cool">Cool</option><option value="pink">Soft pink</option><option value="cherry">Cherry red</option><option value="blue">Blue dream</option><option value="lavender">Lavender haze</option><option value="pista">Pistachio</option></select>
         <div id="stage" hidden><video id="video" autoplay muted playsinline></video><b id="timer"></b></div>
         <button id="camera" class="main-button">Open camera</button>
         <button id="shoot" class="main-button" hidden>Take photos</button>
@@ -154,6 +154,8 @@
         <div id="result" hidden>
           <p>Tap a sticker, then drag it on your strip</p>
           <div id="booth-stickers" class="strip"></div>
+          <input id="caption" maxlength="28" placeholder="Write your own caption" aria-label="Caption">
+          <label><input type="checkbox" id="stamp" checked> Show date</label>
           <canvas id="stripcanvas"></canvas>
           <button id="undo" class="plain">Undo sticker</button>
           <button id="keep" class="main-button">Save photo strip</button>
