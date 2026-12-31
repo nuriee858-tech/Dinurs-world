@@ -32,7 +32,8 @@ function showArtists() {
       save('favs', JSON.stringify(favourites));
       showArtists();
     };
-    row.append(label, heart);
+    const songs = youtube(`${name} official MV`, 'Songs');
+    row.append(label, songs, heart);
     return row;
   }));
   if (!all.length) $('#list').textContent = 'Nothing found.';
@@ -70,3 +71,69 @@ document.querySelectorAll('nav button').forEach((button) => {
 });
 showPhoto(load('jennie'));
 showArtists();
+
+// ---------- Songs: each one opens a YouTube search ----------
+function youtube(search, text) {
+  const link = document.createElement('a');
+  link.href = `https://www.youtube.com/results?search_query=${encodeURIComponent(search)}`;
+  link.target = '_blank';
+  link.rel = 'noopener';
+  link.textContent = text;
+  return link;
+}
+// Add songs here: ['Artist', 'Song'],
+[['Jennie','SOLO'],['Jennie','Mantra'],['Jennie','like JENNIE'],['Jennie','ExtraL'],['BLACKPINK','DDU-DU DDU-DU'],['BLACKPINK','How You Like That'],['BLACKPINK','Pink Venom'],['BLACKPINK','Shut Down'],['BTS','Dynamite'],['TWICE','What is Love?'],['NewJeans','Ditto'],['aespa','Supernova']]
+  .forEach(([artist, song]) => $('#songs').append(youtube(`${artist} ${song} official`, `▶ ${song} · ${artist}`)));
+showArtists(); // redraw the list so it gets the song links
+
+// ---------- Photocards, saved only on this phone ----------
+const cardBox = new Promise((resolve, reject) => {
+  const open = indexedDB.open('dinur-cards', 1);
+  open.onupgradeneeded = () => open.result.createObjectStore('cards', { keyPath: 'id' });
+  open.onsuccess = () => resolve(open.result);
+  open.onerror = () => reject(open.error);
+});
+async function cardStore(mode, action) {
+  const db = await cardBox;
+  return new Promise((resolve, reject) => {
+    const job = db.transaction('cards', mode);
+    const request = action(job.objectStore('cards'));
+    job.oncomplete = () => resolve(request.result);
+    job.onerror = job.onabort = () => reject(job.error);
+  });
+}
+async function showCards() {
+  const cards = await cardStore('readonly', (s) => s.getAll());
+  $('#cards').replaceChildren(...cards.map((card) => {
+    const item = document.createElement('div');
+    item.className = 'photocard';
+    const img = document.createElement('img');
+    img.src = card.photo;
+    img.alt = card.name || 'Photocard';
+    const back = document.createElement('div');
+    back.className = 'back';
+    const title = document.createElement('strong');
+    title.textContent = card.name || 'My card';
+    const remove = document.createElement('button');
+    remove.textContent = 'Delete';
+    remove.onclick = async () => {
+      if (!confirm('Delete this photocard?')) return;
+      await cardStore('readwrite', (s) => s.delete(card.id));
+      showCards();
+    };
+    back.append(title, remove);
+    item.append(img, back);
+    item.onclick = () => item.classList.toggle('flipped');
+    return item;
+  }));
+}
+$('#cardfile').onchange = async () => {
+  try {
+    const photo = await shrink($('#cardfile').files[0], 800, 'image/jpeg');
+    await cardStore('readwrite', (s) => s.put({ id: Date.now(), name: $('#cardname').value.trim(), photo }));
+    $('#cardname').value = $('#cardfile').value = '';
+    $('#cardstatus').textContent = 'Card added. Tap it to flip.';
+    await showCards();
+  } catch { $('#cardstatus').textContent = 'Could not save that picture.'; }
+};
+showCards().catch(() => { $('#cardstatus').textContent = 'Your browser blocked saving.'; });

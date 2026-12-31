@@ -1,6 +1,6 @@
 // Keeps a copy of the app so it opens without internet.
 // Online: always gets the newest files. Offline: uses the copy.
-const CACHE = 'dinur-v5';
+const CACHE = 'dinur-v6';
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'diary.js', 'diary.css', 'kpop.js', 'kpop.css', 'dinur.png', 'manifest.json', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', (e) => {

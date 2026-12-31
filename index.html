@@ -64,6 +64,18 @@
         </ul>
       </div>
       <div class="card">
+        <h2>Songs</h2>
+        <p>Tap a song to find it on YouTube.</p>
+        <div id="songs"></div>
+      </div>
+      <div class="card">
+        <h2>Photocard Album</h2>
+        <input id="cardname" maxlength="30" placeholder="Name on the card" aria-label="Name on the card">
+        <label class="kbutton">Add photocard<input type="file" id="cardfile" accept="image/*" hidden></label>
+        <p id="cardstatus" aria-live="polite">Tap a card to flip it.</p>
+        <div id="cards"></div>
+      </div>
+      <div class="card">
         <input id="search" placeholder="Search groups and artists" aria-label="Search">
         <button id="onlyfav" class="kbutton">Show favourites</button>
         <div id="list"></div>
