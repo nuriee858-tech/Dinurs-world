@@ -11,8 +11,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Pacifico&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Caveat&family=Great+Vibes&family=Libre+Baskerville&family=Playfair+Display&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="closet.css">
   <link rel="stylesheet" href="diary.css">
   <link rel="stylesheet" href="kpop.css">
+  <link rel="stylesheet" href="extra.css">
 </head>
 <body>
   <main>
@@ -64,6 +66,26 @@
         </ul>
       </div>
       <div class="card">
+        <h2>Today's Song</h2>
+        <div id="daily"></div>
+        <button id="lightopen" class="kbutton">Open lightstick</button>
+      </div>
+      <div class="card">
+        <h2>Comeback Countdown</h2>
+        <input id="cname" maxlength="40" placeholder="Comeback or birthday name" aria-label="Event name">
+        <input id="cdate" type="date" aria-label="Event date">
+        <button id="csave" class="kbutton">Start countdown</button>
+        <p id="count" aria-live="polite"></p>
+      </div>
+      <div class="card">
+        <h2>Bias Board</h2>
+        <input id="bias" maxlength="24" placeholder="My bias" aria-label="My bias">
+        <input id="bsong" maxlength="40" placeholder="Favourite song" aria-label="Favourite song">
+        <input id="bera" maxlength="40" placeholder="Favourite era" aria-label="Favourite era">
+        <button id="bsave" class="kbutton">Make my board</button>
+        <div id="board" hidden></div>
+      </div>
+      <div class="card">
         <h2>Songs</h2>
         <p>Tap a song to find it on YouTube.</p>
         <div id="songs"></div>
@@ -85,6 +107,17 @@
       </div>
     </section>
 
+    <!-- DRESSING ROOM -->
+    <section id="closet" hidden>
+      <h1>Dressing Room</h1>
+      <div class="card">
+        <img id="mirror" alt="Dinur trying on a look">
+        <button id="wear" class="main-button">Wear this on Home</button>
+        <p id="worn" aria-live="polite"></p>
+      </div>
+      <div id="rack"></div>
+    </section>
+
     <!-- SETTINGS ROOM -->
     <section id="settings" hidden>
       <h1>Settings</h1>
@@ -100,15 +133,25 @@
     </section>
   </main>
 
+  <div id="light" hidden>
+    <p id="lightname"></p>
+    <div id="stick"><i></i><b></b></div>
+    <p>Wave it with your finger</p>
+    <button id="lightclose" class="kbutton">Close</button>
+  </div>
+
   <nav>
     <button data-room="home" class="active">Home</button>
     <button data-room="diary">Diary</button>
     <button data-room="kpop">K-pop</button>
+    <button data-room="closet">Closet</button>
     <button data-room="settings">Settings</button>
   </nav>
 
   <script src="app.js"></script>
+  <script src="closet.js"></script>
   <script src="diary.js"></script>
   <script src="kpop.js"></script>
+  <script src="extra.js"></script>
 </body>
 </html>

@@ -1,0 +1,8 @@
+#mirror { display: block; height: min(52vh, 460px); max-width: 100%; object-fit: contain; margin: 0 auto 14px; filter: drop-shadow(0 16px 14px rgba(0,0,0,.25)); }
+#rack { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+#rack button { border: 2px solid var(--lavender); border-radius: 18px; background: var(--card); padding: 8px 4px; font-size: .8rem; font-weight: 700; }
+#rack button.on { border: 4px solid var(--pink); }
+#rack img { display: block; width: 100%; height: 130px; object-fit: contain; }
+#dinur img { max-width: 100%; object-fit: contain; }
+nav { gap: 0 !important; padding-left: 4px !important; padding-right: 4px !important; }
+nav button { padding: 10px 9px !important; font-size: .85rem !important; }
