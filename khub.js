@@ -23,12 +23,12 @@ const tabs = {
   Countdown: [cardOf('#count'), cardOf('#daily')],
   'All artists': [cardOf('#list')]
 };
-let chosen = groups[0];
+let picked = groups[0];
 let tab = 'My picks';
 
-const hub = document.createElement('div');
-hub.innerHTML = '<div class="ktabs" id="ktabs"></div><div id="picks"><div class="icons" id="icons"></div><div class="card" id="group"></div></div>';
-$('#kpop h1').after(hub);
+const khubBox = document.createElement('div');
+khubBox.innerHTML = '<div class="ktabs" id="ktabs"></div><div id="picks"><div class="icons" id="icons"></div><div class="card" id="group"></div></div>';
+$('#kpop h1').after(khubBox);
 cardOf('#songs').hidden = true;
 
 function lightstick(group) {
@@ -40,7 +40,7 @@ function lightstick(group) {
 
 function show() {
   [...$('#ktabs').children].forEach((b) => b.classList.toggle('on', b.textContent === tab));
-  [...$('#icons').children].forEach((b, i) => b.classList.toggle('on', groups[i] === chosen));
+  [...$('#icons').children].forEach((b, i) => b.classList.toggle('on', groups[i] === picked));
   $('#picks').hidden = tab !== 'My picks';
   Object.entries(tabs).forEach(([name, cards]) => cards.forEach((c) => { c.hidden = name !== tab; }));
   $('.jennie').hidden = true; // her photo now shows in the magazine page
@@ -48,8 +48,8 @@ function show() {
 }
 
 // Your own photos, three spaces for each group
-const photoOf = (slot) => load(`pic-${chosen.name}-${slot}`) || (chosen.name === 'Jennie' && slot === 0 ? load('jennie') : '');
-let track = 0;
+const photoOf = (slot) => load(`pic-${picked.name}-${slot}`) || (picked.name === 'Jennie' && slot === 0 ? load('jennie') : '');
+let songNo = 0;
 function el(tag, className, text) {
   const item = document.createElement(tag);
   item.className = className || '';
@@ -59,14 +59,14 @@ function el(tag, className, text) {
 function slot(number, className) {
   const label = el('label', `slot ${className}`);
   const src = photoOf(number);
-  if (src) { const img = el('img'); img.src = src; img.alt = `${chosen.name} photo`; label.append(img); }
+  if (src) { const img = el('img'); img.src = src; img.alt = `${picked.name} photo`; label.append(img); }
   else label.append(el('span', '', '+ Add photo'));
   const input = el('input');
   input.type = 'file'; input.accept = 'image/*'; input.hidden = true;
   input.onchange = async () => {
     try {
       const data = await shrink(input.files[0], 600, 'image/jpeg');
-      if (!save(`pic-${chosen.name}-${number}`, data)) throw new Error('full');
+      if (!save(`pic-${picked.name}-${number}`, data)) throw new Error('full');
       drawMagazine();
     } catch { label.append(el('small', '', 'Could not save')); }
   };
@@ -79,48 +79,48 @@ function button(className, text, action) {
   return b;
 }
 function drawMagazine() {
-  const liked = favourites.includes(chosen.name);
+  const liked = favourites.includes(picked.name);
   const hero = el('div', 'hero');
   const big = el('div', 'big');
-  big.append(el('span', '', chosen.name), el('span', '', chosen.name));
-  if (chosen.name.length > 7) big.classList.add('long');
+  big.append(el('span', '', picked.name), el('span', '', picked.name));
+  if (picked.name.length > 7) big.classList.add('long');
   const pill = el('div', 'pill');
   const heart = button('heart', liked ? '♥' : '♡', () => {
-    favourites = liked ? favourites.filter((n) => n !== chosen.name) : [...favourites, chosen.name];
+    favourites = liked ? favourites.filter((n) => n !== picked.name) : [...favourites, picked.name];
     save('favs', JSON.stringify(favourites));
     showArtists();
     drawMagazine();
   });
   heart.setAttribute('aria-label', 'Favourite');
-  pill.append(heart, el('p', '', chosen.text));
+  pill.append(heart, el('p', '', picked.text));
   hero.append(big, pill, el('i', 'script', 'bias'));
   hero.insertAdjacentHTML('beforeend', '<svg class="doodle flower" viewBox="0 0 100 100"><path d="M50 40c-15-40 30-35 10-3 40-15 35 30 3 13 15 40-30 35-13 8-40 15-35-33 0-18z"/><circle cx="50" cy="50" r="6"/></svg><svg class="doodle swirl" viewBox="0 0 100 100"><path d="M10 15c80-20 90 10 10 18s70-14 60 8-70 8-35 25 25 8-5 30"/></svg>');
 
   const feature = el('div', 'feature');
   const row = el('div', 'row');
-  row.append(button('red', 'Lightstick', () => lightstick(chosen)),
-    button('outline', 'Next group', () => { chosen = groups[(groups.indexOf(chosen) + 1) % groups.length]; track = 0; show(); }));
+  row.append(button('red', 'Lightstick', () => lightstick(picked)),
+    button('outline', 'Next group', () => { picked = groups[(groups.indexOf(picked) + 1) % groups.length]; songNo = 0; show(); }));
   feature.append(slot(0, 'main'), el('p', 'hint', 'Tap a picture space to add your own photo'), row);
 
   const duo = el('div', 'duo');
   duo.append(slot(1, ''), slot(2, 'tilt'));
   const list = el('div', 'songlist');
-  list.append(el('h2', '', 'Songs'), ...chosen.songs.map((s, i) => button(i === track ? 'on' : '', s, () => { track = i; drawMagazine(); })));
+  list.append(el('h2', '', 'Songs'), ...picked.songs.map((s, i) => button(i === songNo ? 'on' : '', s, () => { songNo = i; drawMagazine(); })));
 
   const facts = el('div', 'facts');
-  [['Debut', debut[chosen.name]], chosen.fact, ['Light', chosen.shape]].forEach(([title, value]) => {
+  [['Debut', debut[picked.name]], picked.fact, ['Light', picked.shape]].forEach(([title, value]) => {
     const box = el('div');
     box.append(el('small', '', title), el('strong', '', value));
     facts.append(box);
   });
 
   const player = el('div', 'player');
-  const song = chosen.songs[track];
-  const go = youtube(`${chosen.name} ${song} official`, '▶');
+  const song = picked.songs[songNo];
+  const go = youtube(`${picked.name} ${song} official`, '▶');
   go.setAttribute('aria-label', `Open ${song} on YouTube`);
   const now = el('div');
   now.append(el('strong', '', song), el('small', '', 'Opens on YouTube'));
-  const step = (n) => { track = (track + n + chosen.songs.length) % chosen.songs.length; drawMagazine(); };
+  const step = (n) => { songNo = (songNo + n + picked.songs.length) % picked.songs.length; drawMagazine(); };
   player.append(button('', '‹', () => step(-1)), now, button('', '›', () => step(1)), go);
 
   $('#group').replaceChildren(hero, feature, duo, list, facts, player);
@@ -139,9 +139,9 @@ groups.forEach((group) => {
   icon.textContent = group.tag;
   icon.style.background = `radial-gradient(circle at 30% 25%, #fff8, transparent 40%), ${group.colour}`;
   button.append(icon, group.name);
-  button.onclick = () => { chosen = group; track = 0; show(); };
+  button.onclick = () => { picked = group; songNo = 0; show(); };
   $('#icons').append(button);
 });
 $('#group').className = 'mag';
-$('#lightopen').onclick = () => lightstick(chosen);
+$('#lightopen').onclick = () => lightstick(picked);
 show();

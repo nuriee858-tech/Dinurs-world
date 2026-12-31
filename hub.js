@@ -1,11 +1,9 @@
 // ---------- Play Zone home: banner, game tiles and game info ----------
 const games = [
-  { name: 'Ludo', icon: '⚅', text: 'You against Dinur, with four tokens each.', play: 'Play', card: $('.ludo'),
+  { name: 'Ludo', icon: '⚅', text: 'Diya against Dinur, with four tokens each.', play: 'Play', card: $('.ludo'),
     about: ['Roll a 6 to bring a token out, then take all four around the board to the middle.', 'A 6, a capture or reaching home gives you another turn. You need the exact number to finish.', 'Stars are safe squares. Keep a token there when Dinur is close behind.'] },
   { name: 'Photo Booth', icon: '◉', text: 'Take a cute photo strip with filters and stickers.', play: 'Open', card: $('#camera').closest('.card'),
     about: ['Pick a layout and filter, open the camera, then tap Take photos.', 'After the photos, tap a sticker and drag it on your strip. Then save it.', 'Face a window so the light is soft on your face.'] },
-  { name: 'Kitchen', icon: '♨', text: 'Cook something sweet and serve it to Dinur.', play: 'Cook', card: $('#cook'),
-    about: ['Pick a dish, add the ingredients in the order shown, then tap to cook.', 'A wrong ingredient does not go in. There is no timer, so take your time.', 'Read the next ingredient under the dish if you get lost.'] },
   { name: 'Roblox', icon: '▣', text: 'Jump out to Roblox to play with friends.', play: 'Open Roblox', card: null,
     about: ['Tap Open Roblox. It opens outside this app and may ask you to sign in.', 'Roblox has its own rules and games. Dinur stays here waiting for you.', 'Never share your password with anyone.'] }
 ];

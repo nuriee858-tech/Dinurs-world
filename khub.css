@@ -42,3 +42,5 @@
 .player button { border: 0; background: none; font-size: 2rem; }
 .player a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #c01840; color: #fff !important; }
 .player a { padding: 0 !important; border: 0 !important; }
+/* All six room buttons fit on small phones */
+nav button { flex: 1 1 0; min-width: 0; padding: 10px 0 !important; white-space: nowrap; font-size: .76rem !important; }

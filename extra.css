@@ -1,0 +1,12 @@
+#cname, #cdate, #bias, #bsong, #bera { width: 100%; margin-bottom: 10px; padding: 12px; font: inherit; color: inherit; border-radius: 14px; border: 2px solid #8e1230; background: transparent; color-scheme: dark; }
+#count { font-size: 1.3rem; font-weight: 700; }
+#daily a { display: block; color: #ff8fa3; font-size: 1.2rem; margin-bottom: 10px; }
+#board { margin-top: 12px; padding: 24px 16px; border-radius: 20px; border: 4px double #ff4d6d; background: linear-gradient(160deg, #a10e30, #12020a 70%); }
+#board strong { display: block; font: 400 2.4rem Pacifico, cursive; }
+#light { position: fixed; inset: 0; z-index: 20; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #050102; color: #fff; touch-action: none; }
+#lightname { font: 400 2.2rem Pacifico, cursive; margin: 0 0 40px; text-shadow: 0 0 20px #ff1744; }
+#stick { transform-origin: bottom center; display: flex; flex-direction: column; align-items: center; }
+#stick i { width: 150px; height: 150px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #ff2d55 35%, #8a0020); animation: glow 1.6s infinite alternate; }
+#stick b { width: 34px; height: 150px; border-radius: 0 0 17px 17px; background: linear-gradient(90deg, #111, #555, #111); }
+@keyframes glow { from { box-shadow: 0 0 30px 8px #ff1744; } to { box-shadow: 0 0 80px 34px #c4002f; } }
+@media (prefers-reduced-motion: reduce) { #stick i { animation: none; box-shadow: 0 0 50px 16px #ff1744; } }
