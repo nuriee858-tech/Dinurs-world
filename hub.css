@@ -1,0 +1,18 @@
+.roblox { display: none !important; }
+.banner { position: relative; margin: 60px 0 10px; min-height: 230px; padding: 20px; border-radius: 26px; text-align: left; color: #fff; background: radial-gradient(circle at 0 100%, #f7b6c5 0 30%, transparent 31%), linear-gradient(135deg, #e98298, #f4a9ba); box-shadow: 0 14px 30px rgba(190,80,110,.35); }
+.banner h2 { margin: 0 0 8px; font-size: 1.6rem; line-height: 1.2; }
+.banner div { width: 58%; }
+.banner p { font-size: .88rem; margin: 0 0 14px; }
+.banner img { position: absolute; right: 8px; bottom: 0; height: 280px; max-width: 42%; object-fit: contain; object-position: bottom; filter: drop-shadow(0 8px 10px #0003); }
+.banner button { border: 0; border-radius: 99px; padding: 10px 26px; background: #fff; color: #b93f61; font-weight: 700; }
+.arrows { display: flex; justify-content: space-between; align-items: center; }
+.arrows button { border: 0; background: none; color: #d9607e; font-size: 2.4rem; padding: 0 16px; }
+.arrows span { letter-spacing: 6px; color: #d9607e; }
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.tiles button { min-height: 90px; border: 0; border-radius: 20px; background: #f6a5b7; color: #49364F; font-weight: 700; box-shadow: 0 8px 18px #0002; }
+.tiles button.on { background: #49364F; color: #fff; }
+.tiles b { display: block; font-size: 1.8rem; }
+.about { display: flex; flex-direction: column; gap: 8px; margin: 18px 0; }
+.about button { text-align: left; border: 0; border-radius: 14px; padding: 12px 18px; background: #fbc3cf; color: #49364F; font-weight: 700; }
+.about button.on { background: #dd6f87; color: #fff; }
+#answer { background: var(--card); border-radius: 18px; padding: 14px; margin: 0; text-align: left; }
