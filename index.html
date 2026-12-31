@@ -9,7 +9,9 @@
   <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="icon" href="icon-192.png">
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Pacifico&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat&family=Great+Vibes&family=Libre+Baskerville&family=Playfair+Display&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="diary.css">
 </head>
 <body>
   <main>
@@ -24,18 +26,24 @@
     <!-- DIARY ROOM -->
     <section id="diary" hidden>
       <h1>My Diary</h1>
-      <div class="card">
-        <label for="mood">How do you feel?</label>
-        <select id="mood">
-          <option>Happy</option><option>Calm</option><option>Excited</option>
-          <option>Tired</option><option>Sad</option><option>Angry</option>
-        </select>
-        <textarea id="text" rows="5" placeholder="Write here"></textarea>
-        <label for="photo">Add a picture (optional)</label>
-        <input type="file" id="photo" accept="image/*">
-        <button id="add" class="main-button">Save entry</button>
-        <p id="status" aria-live="polite"></p>
+      <p>Choose today's page</p>
+      <div id="papers" class="strip"></div>
+      <div class="tools">
+        <select id="mood" aria-label="Mood"><option>Happy</option><option>Calm</option><option>Excited</option><option>Tired</option><option>Sad</option><option>Angry</option></select>
+        <select id="font" aria-label="Font"><option value="Caveat">Handwritten</option><option value="Nunito">Neat</option><option value="Great Vibes">Cursive</option><option value="Playfair Display">Elegant</option><option value="Libre Baskerville">Classic</option></select>
       </div>
+      <div id="page" class="page">
+        <div class="date" id="today"></div>
+        <textarea id="text" placeholder="Dear diary..."></textarea>
+      </div>
+      <p>Tap a sticker, then drag it on your page</p>
+      <div id="stickers" class="strip"></div>
+      <button id="unstick" class="plain" hidden>Remove selected sticker</button>
+      <label class="plain">Add my own sticker<input type="file" id="own" accept="image/*" hidden></label>
+      <label class="plain">Add a photo<input type="file" id="photo" accept="image/*" hidden></label>
+      <p id="photoname"></p>
+      <button id="add" class="main-button">Save page</button>
+      <p id="status" aria-live="polite"></p>
       <div id="entries"></div>
     </section>
 
