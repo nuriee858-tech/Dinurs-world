@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="closet.css">
   <link rel="stylesheet" href="diary.css">
+  <link rel="stylesheet" href="play.css">
   <link rel="stylesheet" href="kpop.css">
   <link rel="stylesheet" href="extra.css">
 </head>
@@ -118,6 +119,30 @@
       <div id="rack"></div>
     </section>
 
+    <!-- PLAY ZONE -->
+    <section id="play" hidden>
+      <h1>Play Zone</h1>
+      <a class="main-button roblox" href="https://www.roblox.com/home" target="_blank" rel="noopener">Open Roblox</a>
+      <div class="card">
+        <h2>Photo Booth</h2>
+        <label for="layout">Layout</label>
+        <select id="layout"><option value="classic">Classic (4 photos)</option><option value="red">Red scrapbook (3 photos)</option><option value="ocean">Blue ocean (3 photos)</option></select>
+        <label for="filter">Filter</label>
+        <select id="filter"><option value="none">Original</option><option value="bw">Black and white</option><option value="vintage">Vintage</option><option value="pink">Soft pink</option><option value="cherry">Cherry red</option><option value="blue">Blue dream</option></select>
+        <div id="stage" hidden><video id="video" autoplay muted playsinline></video><b id="timer"></b></div>
+        <button id="camera" class="main-button">Open camera</button>
+        <button id="shoot" class="main-button" hidden>Take photos</button>
+        <p id="boothstatus" aria-live="polite"></p>
+        <div id="result" hidden>
+          <p>Tap a sticker, then drag it on your strip</p>
+          <div id="booth-stickers" class="strip"></div>
+          <canvas id="stripcanvas"></canvas>
+          <button id="undo" class="plain">Undo sticker</button>
+          <button id="keep" class="main-button">Save photo strip</button>
+        </div>
+      </div>
+    </section>
+
     <!-- SETTINGS ROOM -->
     <section id="settings" hidden>
       <h1>Settings</h1>
@@ -143,6 +168,7 @@
   <nav>
     <button data-room="home" class="active">Home</button>
     <button data-room="diary">Diary</button>
+    <button data-room="play">Play</button>
     <button data-room="kpop">K-pop</button>
     <button data-room="closet">Closet</button>
     <button data-room="settings">Settings</button>
@@ -151,6 +177,7 @@
   <script src="app.js"></script>
   <script src="closet.js"></script>
   <script src="diary.js"></script>
+  <script src="play.js"></script>
   <script src="kpop.js"></script>
   <script src="extra.js"></script>
 </body>
