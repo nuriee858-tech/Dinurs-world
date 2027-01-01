@@ -8,12 +8,12 @@ const pose = (name) => { $('#dinur').className = ''; void $('#dinur').offsetWidt
 
 function speak(text, mood) {
   if (!$('#voice').checked || !('speechSynthesis' in window)) { pose(`mood-${mood}`); return; }
-  speechSynthesis.cancel();
+  if (speechSynthesis.speaking) speechSynthesis.cancel();
   const voice = new SpeechSynthesisUtterance(text);
   // An Indian English voice reads Roman Urdu a little more naturally
   voice.lang = /\b(hai|hain|nahi|kya|aap|tum|mein|acha|main)\b/i.test(text) ? 'en-IN' : 'en-US';
-  voice.pitch = mood === 'sad' ? 1.5 : 1.9; // high and bubbly (2 is the highest)
-  voice.rate = mood === 'sad' ? 1 : 1.15; // a little quicker sounds livelier
+  voice.pitch = mood === 'sad' ? 1.15 : 1.35; // very high values crackle on some phones
+  voice.rate = mood === 'sad' ? 0.95 : 1.05;
   const sameLanguage = speechSynthesis.getVoices().filter((v) => v.lang.replace('_', '-') === voice.lang);
   const girl = sameLanguage.find((v) => /female|samantha|zira|veena|karen|moira|tessa/i.test(v.name));
   if (girl) voice.voice = girl;
@@ -29,7 +29,7 @@ async function talk() {
   waiting = true;
   $('#send').disabled = true;
   // Some phones only allow speech that starts from a tap
-  if ($('#voice').checked && 'speechSynthesis' in window) speechSynthesis.speak(new SpeechSynthesisUtterance(''));
+  if ($('#voice').checked && /iPhone|iPad/.test(navigator.userAgent)) speechSynthesis.speak(new SpeechSynthesisUtterance(''));
   $('#bubble').textContent = 'Hmm...';
   pose('thinking');
   const messages = [...talkHistory, { role: 'user', content: text }].slice(-9);
