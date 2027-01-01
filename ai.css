@@ -1,0 +1,16 @@
+#dinur img { height: min(38vh, 340px) !important; transform-origin: bottom center; animation: breathe 3.5s ease-in-out infinite; }
+#dinur.talking img { animation: talk .45s ease-in-out infinite; }
+#dinur.thinking img { animation: think 1.4s ease-in-out infinite; }
+#dinur.mood-happy img { animation: jump .6s 3; }
+#dinur.mood-sad img { animation: droop 2s 2; }
+#dinur.mood-surprised img { animation: pop .7s 2; }
+@keyframes breathe { 50% { transform: scale(1.015); } }
+@keyframes talk { 50% { transform: translateY(-6px) rotate(1.5deg); } }
+@keyframes think { 50% { transform: rotate(-4deg); } }
+@keyframes jump { 50% { transform: translateY(-22px); } }
+@keyframes droop { 50% { transform: rotate(-3deg) scale(.95); } }
+@keyframes pop { 40% { transform: scale(1.1); } }
+.chat { display: flex; gap: 8px; }
+.chat input { flex: 1; min-width: 0; padding: 12px 16px; border-radius: 99px; border: 2px solid var(--lavender); background: var(--card); }
+.voice { margin-top: 10px; font-size: .9rem; }
+@media (prefers-reduced-motion: reduce) { #dinur img { animation: none !important; } }

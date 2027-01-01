@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="kpop.css">
   <link rel="stylesheet" href="extra.css">
   <link rel="stylesheet" href="khub.css">
+  <link rel="stylesheet" href="ai.css">
 </head>
 <body>
   <main>
@@ -27,7 +28,12 @@
       <h1 id="greeting">Hello</h1>
       <p id="subline"></p>
       <button id="dinur" aria-label="Say hi to Dinur"><img src="dinur.png" alt="Dinur"></button>
-      <p id="bubble" class="card" aria-live="polite">Tap me, I have something to say.</p>
+      <p id="bubble" class="card" aria-live="polite">Hi, I'm Dinur, your AI friend. Talk to me.</p>
+      <div class="chat">
+        <input id="say" maxlength="300" placeholder="Talk to Dinur..." aria-label="Message to Dinur" enterkeyhint="send">
+        <button id="send" class="main-button">Send</button>
+      </div>
+      <label class="voice"><input type="checkbox" id="voice" checked> Dinur's voice</label>
     </section>
 
     <!-- DIARY ROOM -->
@@ -197,5 +203,6 @@
   <script src="kpop.js"></script>
   <script src="extra.js"></script>
   <script src="khub.js"></script>
+  <script src="ai.js"></script>
 </body>
 </html>

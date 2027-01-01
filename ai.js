@@ -1,0 +1,57 @@
+// ---------- Talk to Dinur: her brain lives in your Cloudflare Worker ----------
+const BRAIN = 'https://dinurs-brain.nuriee858.workers.dev/';
+let talkHistory = [];
+try { talkHistory = JSON.parse(load('talk')) || []; } catch { talkHistory = []; }
+let waiting = false;
+
+const pose = (name) => { $('#dinur').className = ''; void $('#dinur').offsetWidth; $('#dinur').className = name; };
+
+function speak(text, mood) {
+  if (!$('#voice').checked || !('speechSynthesis' in window)) { pose(`mood-${mood}`); return; }
+  speechSynthesis.cancel();
+  const voice = new SpeechSynthesisUtterance(text);
+  // An Indian English voice reads Roman Urdu a little more naturally
+  voice.lang = /\b(hai|hain|nahi|kya|aap|tum|mein|acha|main)\b/i.test(text) ? 'en-IN' : 'en-US';
+  voice.pitch = mood === 'sad' ? 1.5 : 1.9; // high and bubbly (2 is the highest)
+  voice.rate = mood === 'sad' ? 1 : 1.15; // a little quicker sounds livelier
+  const sameLanguage = speechSynthesis.getVoices().filter((v) => v.lang.replace('_', '-') === voice.lang);
+  const girl = sameLanguage.find((v) => /female|samantha|zira|veena|karen|moira|tessa/i.test(v.name));
+  if (girl) voice.voice = girl;
+  voice.onstart = () => pose('talking');
+  voice.onend = voice.onerror = () => pose(`mood-${mood}`);
+  pose(`mood-${mood}`);
+  speechSynthesis.speak(voice);
+}
+
+async function talk() {
+  const text = $('#say').value.trim();
+  if (!text || waiting) return;
+  waiting = true;
+  $('#send').disabled = true;
+  // Some phones only allow speech that starts from a tap
+  if ($('#voice').checked && 'speechSynthesis' in window) speechSynthesis.speak(new SpeechSynthesisUtterance(''));
+  $('#bubble').textContent = 'Hmm...';
+  pose('thinking');
+  const messages = [...talkHistory, { role: 'user', content: text }].slice(-9);
+  try {
+    const response = await fetch(BRAIN, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages }) });
+    const data = await response.json();
+    if (!response.ok || !data.reply) throw new Error(data.error || 'No reply');
+    talkHistory = [...messages, { role: 'assistant', content: data.reply }].slice(-8);
+    save('talk', JSON.stringify(talkHistory));
+    $('#say').value = '';
+    $('#bubble').textContent = data.reply;
+    speak(data.reply, data.mood);
+  } catch {
+    pose('mood-sad');
+    $('#bubble').textContent = "I can't think right now. Check the internet, or try again later.";
+  }
+  waiting = false;
+  $('#send').disabled = false;
+}
+
+$('#send').onclick = talk;
+$('#say').onkeydown = (e) => { if (e.key === 'Enter') talk(); };
+$('#dinur').onclick = () => { pose('mood-happy'); $('#say').focus(); };
+$('#voice').checked = load('voice') !== 'off';
+$('#voice').onchange = () => { save('voice', $('#voice').checked ? 'on' : 'off'); if (!$('#voice').checked) speechSynthesis?.cancel(); };
