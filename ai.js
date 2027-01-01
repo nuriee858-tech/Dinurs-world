@@ -6,8 +6,9 @@ let waiting = false;
 
 const pose = (name) => { $('#dinur').className = ''; void $('#dinur').offsetWidth; $('#dinur').className = name; };
 
+const done = () => document.dispatchEvent(new Event('dinur-done'));
 function speak(text, mood) {
-  if (!$('#voice').checked || !('speechSynthesis' in window)) { pose(`mood-${mood}`); return; }
+  if (!$('#voice').checked || !('speechSynthesis' in window)) { pose(`mood-${mood}`); setTimeout(done, 1500); return; }
   if (speechSynthesis.speaking) speechSynthesis.cancel();
   const voice = new SpeechSynthesisUtterance(text);
   // An Indian English voice reads Roman Urdu a little more naturally
@@ -18,7 +19,10 @@ function speak(text, mood) {
   const girl = sameLanguage.find((v) => /female|samantha|zira|veena|karen|moira|tessa/i.test(v.name));
   if (girl) voice.voice = girl;
   voice.onstart = () => pose('talking');
-  voice.onend = voice.onerror = () => pose(`mood-${mood}`);
+  let finished = false;
+  const finish = () => { if (finished) return; finished = true; pose(`mood-${mood}`); done(); };
+  voice.onend = voice.onerror = finish;
+  setTimeout(finish, 3000 + text.length * 110); // some phones never say when speech ended
   pose(`mood-${mood}`);
   speechSynthesis.speak(voice);
 }
@@ -45,6 +49,7 @@ async function talk() {
   } catch {
     pose('mood-sad');
     $('#bubble').textContent = "I can't think right now. Check the internet, or try again later.";
+    done();
   }
   waiting = false;
   $('#send').disabled = false;
